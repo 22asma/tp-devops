@@ -1,6 +1,6 @@
 name: CI
 
-on:                          # déclencheurs
+on:                          # declencheurs
   push:
     branches: [main]
   pull_request:
@@ -8,7 +8,7 @@ on:                          # déclencheurs
   workflow_dispatch:         # lancement manuel
 
 jobs:
-  test:                      # intégration continue
+  test:                      # integration continue
     name: Lint et tests
     runs-on: ubuntu-latest
     steps:
@@ -16,16 +16,16 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.11'
-          cache: pip         # accélère les installations
+          cache: pip         # accelere les installations
       - run: pip install -r requirements.txt
       - run: flake8 app/ tests/ --max-line-length=120
       - run: pytest tests/ -v --cov=app --cov-report=term-missing
 
-  deploy:                    # déploiement continu (simulé)
-    name: Déploiement staging
-    needs: test              # seulement si test réussit
+  deploy:                    # deploiement continu (simule)
+    name: Deploiement staging
+    needs: test              # seulement si test reussit
     if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     environment: staging
     steps:
-      - run: echo "Déploiement de la version ${{ github.sha }}"
+      - run: echo "Deploiement de la version ${{ github.sha }}"
