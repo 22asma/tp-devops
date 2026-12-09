@@ -1,10 +1,23 @@
+# Fichiers à NE PAS envoyer au moteur Docker (image plus petite, build plus rapide, pas de secrets)
+
+# Historique Git et pipeline CI : inutiles dans l'image
 .git
 .github
+
+# Environnements virtuels Python locaux (le nôtre s'appelle venv)
 venv
 .venv
+
+# Fichiers générés par Python et pytest
 __pycache__/
 *.pyc
 .pytest_cache/
+
+# Bases SQLite locales : l'image n'embarque pas de données
 *.db
+
+# Manifests Kubernetes (TP 3) : pas nécessaires dans l'image
 k8s/
+
+# Secrets et variables d'environnement
 .env
